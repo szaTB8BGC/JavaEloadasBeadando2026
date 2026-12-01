@@ -8,6 +8,6 @@ public class Controllers {
 
     @GetMapping("/")
     public String Fooldal() {
-        return "index";
+        return "mainpage";
     }
 }

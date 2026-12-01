@@ -1,24 +1,29 @@
 <!DOCTYPE html>
-<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<html xmlns:th="http://www.thymeleaf.org" lang="hu">
 <body>
 
-<nav th:fragment="menu">
+<nav id="nav" th:fragment="menu">
     <ul>
         <li><a th:href="@{/}">Főoldal</a></li>
         <li><a th:href="@{/soap}">MNB SOAP</a></li>
-        <li><a th:href="@{/forex/account}">Forex-Account</a></li>
-        <li><a th:href="@{/forex/aktar}">Forex-AktÁr</a></li>
-        <li><a th:href="@{/forex/histar}">Forex-HistÁr</a></li>
-        <li><a th:href="@{/forex/nyit}">Forex-Nyit</a></li>
-        <li><a th:href="@{/forex/poz}">Forex-Poz</a></li>
-        <li><a th:href="@{/forex/zar}">Forex-Zár</a></li>
+        <li>
+            <a href="#">Forex</a>
+            <ul>
+                <li><a th:href="@{/forex/account}">Forex-Account</a></li>
+                <li><a th:href="@{/forex/aktar}">Forex-AktÁr</a></li>
+                <li><a th:href="@{/forex/histar}">Forex-HistÁr</a></li>
+                <li><a th:href="@{/forex/nyit}">Forex-Nyit</a></li>
+                <li><a th:href="@{/forex/poz}">Forex-Poz</a></li>
+                <li><a th:href="@{/forex/zar}">Forex-Zár</a></li>
+            </ul>
+        </li>
     </ul>
 </nav>
 
-<div th:fragment="footer" class="inner">
+<div id="copyright" th:fragment="footer">
     <ul class="menu">
         <li>Készítők: Tóth Szabolcs (TB8BGC) és Wéber Dominik (neptun-kód)</li>
-        <li>Téma: <a href="https://html5up.net/hyperspace">Hyperspace by HTML5 UP</a></li>
+        <li>Téma: <a href="https://html5up.net/txt">TXT by HTML5 UP</a></li>
     </ul>
 </div>
 
