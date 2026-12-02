@@ -26,6 +26,12 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.ui.Model;
 import java.util.ArrayList;
 import java.util.List;
+import com.oanda.v20.instrument.Candlestick;
+import com.oanda.v20.instrument.CandlestickGranularity;
+import com.oanda.v20.instrument.InstrumentCandlesRequest;
+import com.oanda.v20.instrument.InstrumentCandlesResponse;
+import com.oanda.v20.primitives.InstrumentName;
+import org.springframework.web.bind.annotation.RequestParam;
 
 
 
@@ -136,5 +142,49 @@ public class Controllers {
         return "result_actual_prices";
     }
 
+
+    @GetMapping("/forex/histar")
+    public String historical_prices() {
+        return "form_historical_prices";
+    }
+
+    @PostMapping("/forex/histar")
+    public String historical_prices2(
+            @RequestParam("instrument") String instrument,
+            @RequestParam("granularity") String granularity,
+            Model model) {
+
+        model.addAttribute("instrument", instrument);
+        model.addAttribute("granularity", granularity);
+
+        List<Candlestick> candles = new ArrayList<>();
+
+        try {
+            Context ctx = new Context(Config.URL, Config.TOKEN);
+
+            InstrumentCandlesRequest request =
+                    new InstrumentCandlesRequest(
+                            new InstrumentName(instrument));
+
+            request.setGranularity(
+                    CandlestickGranularity.valueOf(granularity));
+
+            request.setCount(10L);
+            request.setPrice("M");
+
+            InstrumentCandlesResponse response =
+                    ctx.instrument.candles(request);
+
+            candles = response.getCandles();
+
+        } catch (Exception e) {
+            model.addAttribute("error",
+                    "Hiba történt az árfolyamok lekérdezésekor.");
+        }
+
+        model.addAttribute("candles", candles);
+
+        return "result_historical_prices";
+    }
 
 }

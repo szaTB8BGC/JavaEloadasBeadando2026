@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="hu">
+<head>
+    <title>Forex - Historikus árfolyamok</title>
+    <meta charset="utf-8" />
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1" />
+    <link rel="stylesheet" href="/assets/css/main.css" />
+</head>
+
+<body class="is-preload">
+<div id="page-wrapper">
+
+    <div th:replace="~{menu :: menu}"></div>
+
+    <section id="main">
+        <div class="container">
+
+            <h2>Historikus árfolyamok lekérdezése</h2>
+
+            <p>Válassza ki a pénzügyi eszközt és az
+                időintervallumot az utolsó 10 árfolyamadat
+                lekérdezéséhez.</p>
+
+            <form th:action="@{/forex/histar}" method="post">
+
+                <label for="instrument">Pénzügyi eszköz:</label>
+
+                <select id="instrument" name="instrument">
+                    <option value="EUR_USD">EUR/USD</option>
+                    <option value="USD_CHF">USD/CHF</option>
+                    <option value="GBP_USD">GBP/USD</option>
+                    <option value="USD_JPY">USD/JPY</option>
+                </select>
+
+                <br>
+
+                <label for="granularity">Időintervallum (Granularity):</label>
+
+                <select id="granularity" name="granularity">
+                    <option value="M1">1 perc</option>
+                    <option value="M5">5 perc</option>
+                    <option value="M15">15 perc</option>
+                    <option value="M30">30 perc</option>
+                    <option value="H1" selected>1 óra</option>
+                    <option value="H4">4 óra</option>
+                    <option value="D">1 nap</option>
+                    <option value="W">1 hét</option>
+                    <option value="M">1 hónap</option>
+                </select>
+
+                <br>
+
+                <input type="submit"
+                       value="Historikus árfolyamok lekérdezése">
+
+                <a th:href="@{/}" class="button alt">
+                    Vissza a főoldalra
+                </a>
+
+            </form>
+
+        </div>
+    </section>
+
+    <footer id="footer">
+        <div class="container">
+            <div th:replace="~{menu :: footer}"></div>
+        </div>
+    </footer>
+
+</div>
+
+<script src="/assets/js/jquery.min.js"></script>
+<script src="/assets/js/jquery.dropotron.min.js"></script>
+<script src="/assets/js/jquery.scrolly.min.js"></script>
+<script src="/assets/js/browser.min.js"></script>
+<script src="/assets/js/breakpoints.min.js"></script>
+<script src="/assets/js/util.js"></script>
+<script src="/assets/js/main.js"></script>
+
+</body>
+</html>
