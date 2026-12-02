@@ -127,7 +127,7 @@ public class Controllers {
             PricingGetRequest request = new PricingGetRequest(Config.ACCOUNTID, instruments);
             PricingGetResponse resp = ctx.pricing.get(request);
             for (ClientPrice price : resp.getPrices())
-                strOut += price + "<br>";
+                strOut += price + "\n";
         } catch (Exception e) {
             throw new RuntimeException(e);
         }
