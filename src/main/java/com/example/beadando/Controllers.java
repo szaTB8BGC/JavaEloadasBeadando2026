@@ -21,7 +21,7 @@ public class Controllers {
 
     @GetMapping("/")
     public String Fooldal() {
-        return "mainpage";
+        return "index";
     }
 
     @GetMapping("/soap")
