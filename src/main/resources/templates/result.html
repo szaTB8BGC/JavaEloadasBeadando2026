@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="hu">
+<head>
+    <title>Results</title>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
+    <link rel="stylesheet" href="/assets/css/main.css" />
+</head>
+<body class="is-preload">
+<div id="page-wrapper">
+
+    <div th:replace="~{menu :: menu}"></div>
+
+    <section id="main">
+        <div class="container">
+            <h2>Historical prices:</h2>
+            <p th:text="'Prices: ' + ${sendOut}"></p>
+            <a th:href="@{/soap}" class="button">Vissza az űrlapra</a>
+        </div>
+    </section>
+
+    <footer id="footer">
+        <div class="container">
+            <div th:replace="~{menu :: footer}"></div>
+        </div>
+    </footer>
+
+</div>
+
+<script src="/assets/js/jquery.min.js"></script>
+<script src="/assets/js/jquery.dropotron.min.js"></script>
+<script src="/assets/js/jquery.scrolly.min.js"></script>
+<script src="/assets/js/browser.min.js"></script>
+<script src="/assets/js/breakpoints.min.js"></script>
+<script src="/assets/js/util.js"></script>
+<script src="/assets/js/main.js"></script>
+</body>
+</html>

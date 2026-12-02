@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="hu">
+<head>
+    <title>Form</title>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
+    <link rel="stylesheet" href="/assets/css/main.css" />
+    <style>
+        form input[type="date"] {
+            -webkit-appearance: none;
+            display: block;
+            width: 100%;
+            border-radius: 8px;
+            border: solid 2px #E7EAE8;
+            line-height: 3em;
+            padding: 0 1em;
+            background: #ffffff;
+            margin-bottom: 1em;
+        }
+        form input[type="date"]:focus {
+            border-color: #a1cd9b;
+            outline: none;
+        }
+    </style>
+</head>
+
+<body class="is-preload">
+<div id="page-wrapper">
+
+    <div th:replace="~{menu :: menu}"></div>
+
+    <section id="main">
+        <div class="container">
+            <h2>Árfolyamok</h2>
+            <form action="#" th:action="@{/soap}" th:object="${messagePrice}" method="post">
+                <select name="currencies" th:field="*{currency}">
+                    <option value="EUR">EUR</option>
+                    <option value="USD">USD</option>
+                    <option value="GBP">GBP</option>
+                    <option value="JPY">JPY</option>
+                </select><br>
+                    Start date: <input type="date" th:field="*{startDate}"  th:max="${#temporals.format(#temporals.createNow(), 'yyyy-MM-dd')}" required><br>
+                    End date:   <input type="date" th:field="*{endDate}"    th:max="${#temporals.format(#temporals.createNow(), 'yyyy-MM-dd')}" required><br>
+                    <input type="submit" value="Submit">
+            </form>
+        </div>
+    </section>
+<footer id="footer">
+    <div class="container">
+        <div th:replace="~{menu :: footer}"></div>
+    </div>
+</footer>
+</div>
+
+<script src="/assets/js/jquery.min.js"></script>
+<script src="/assets/js/jquery.dropotron.min.js"></script>
+<script src="/assets/js/jquery.scrolly.min.js"></script>
+<script src="/assets/js/browser.min.js"></script>
+<script src="/assets/js/breakpoints.min.js"></script>
+<script src="/assets/js/util.js"></script>
+<script src="/assets/js/main.js"></script>
+</body>
+</html>
