@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="hu">
+<head>
+    <title>Forex - Nyitott pozíciók</title>
+    <meta charset="utf-8" />
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1" />
+    <link rel="stylesheet" href="/assets/css/main.css" />
+</head>
+
+<body class="is-preload">
+<div id="page-wrapper">
+
+    <div th:replace="~{menu :: menu}"></div>
+
+    <section id="main">
+        <div class="container">
+
+            <h2>Nyitott pozíciók</h2>
+
+            <p><strong>Oanda demo kereskedés</strong></p>
+
+            <div th:if="${error != null}"
+                 style="color: red;">
+                <p th:text="${error}"></p>
+            </div>
+
+            <div th:if="${error == null}">
+
+                <p>
+                    Nyitott ügyletek száma:
+                    <strong th:text="${tradeCount}"></strong>
+                </p>
+
+                <div style="overflow-x: auto;">
+
+                    <table>
+                        <thead>
+                        <tr>
+                            <th>Trade ID</th>
+                            <th>Instrumentum</th>
+                            <th>Irány</th>
+                            <th>Mennyiség</th>
+                            <th>Nyitási ár</th>
+                            <th>Nyitás időpontja</th>
+                            <th>Nem realizált eredmény</th>
+                        </tr>
+                        </thead>
+
+                        <tbody>
+                        <tr th:each="trade : ${trades}">
+
+                            <td th:text="${trade.id}"></td>
+
+                            <td th:text="${trade.instrument}"></td>
+
+                            <td th:text="${#strings.startsWith(
+                                trade.currentUnits.toString(), '-')
+                                ? 'SHORT' : 'LONG'}"
+                                th:style="${#strings.startsWith(
+                                trade.currentUnits.toString(), '-')
+                                ? 'color: red;' : 'color: green;'}">
+                            </td>
+
+                            <td th:text="${trade.currentUnits}"></td>
+
+                            <td th:text="${trade.price}"></td>
+
+                            <td th:text="${trade.openTime}"></td>
+
+                            <td th:text="${trade.unrealizedPL}"
+                                th:style="${#strings.startsWith(
+                                trade.unrealizedPL.toString(), '-')
+                                ? 'color: red;' : 'color: green;'}">
+                            </td>
+
+                        </tr>
+
+                        <tr th:if="${#lists.isEmpty(trades)}">
+                            <td colspan="7">
+                                Jelenleg nincs nyitott ügylet.
+                            </td>
+                        </tr>
+
+                        </tbody>
+                    </table>
+
+                </div>
+
+            </div>
+
+            <br>
+
+            <a th:href="@{/forex/poz}" class="button">
+                Frissítés
+            </a>
+
+            <a th:href="@{/}" class="button alt">
+                Vissza a főoldalra
+            </a>
+
+        </div>
+    </section>
+
+    <footer id="footer">
+        <div class="container">
+            <div th:replace="~{menu :: footer}"></div>
+        </div>
+    </footer>
+
+</div>
+
+<script src="/assets/js/jquery.min.js"></script>
+<script src="/assets/js/jquery.dropotron.min.js"></script>
+<script src="/assets/js/jquery.scrolly.min.js"></script>
+<script src="/assets/js/browser.min.js"></script>
+<script src="/assets/js/breakpoints.min.js"></script>
+<script src="/assets/js/util.js"></script>
+<script src="/assets/js/main.js"></script>
+
+</body>
+</html>
