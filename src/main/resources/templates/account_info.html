@@ -1,0 +1,32 @@
+<!DOCTYPE HTML>
+<html xmlns:th="http://www.thymeleaf.org" lang="hu">
+<head>
+    <<title>MainPage</title>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
+    <link rel="stylesheet" href="/assets/css/main.css" />
+</head>
+<body class="is-preload">
+<div id="page-wrapper">
+    <div th:replace="~{menu :: menu}"></div>
+
+    <section id="main">
+        <div class="container" style="text-align: left;">
+            <h2>Számlainformációk</h2>
+            <p th:text="'Account ID: ' + ${account.id}"></p>
+            <p th:text="'Account summary: ' + ${account}" style="word-break: break-word;"></p>
+        </div>
+    </section>
+
+    <div th:replace="~{menu :: footer}"></div>
+</div>
+
+<script src="/assets/js/jquery.min.js"></script>
+<script src="/assets/js/jquery.dropotron.min.js"></script>
+<script src="/assets/js/jquery.scrolly.min.js"></script>
+<script src="/assets/js/browser.min.js"></script>
+<script src="/assets/js/breakpoints.min.js"></script>
+<script src="/assets/js/util.js"></script>
+<script src="/assets/js/main.js"></script>
+</body>
+</html>

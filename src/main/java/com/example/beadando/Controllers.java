@@ -91,16 +91,15 @@ public class Controllers {
         return "result";
     }
     @GetMapping("/forex/account_info")
-    @ResponseBody
-    public AccountSummary f1() {
+    public String f1(Model model) {
         Context ctx = new Context(Config.URL,Config.TOKEN);
         try {
             AccountSummary summary = ctx.account.summary(Config.ACCOUNTID).getAccount();
-            return summary;
+            model.addAttribute("account", summary);
         } catch (Exception e) {
             e.printStackTrace();
         }
-        return null;
+        return "account_info";
     }
 
 }
