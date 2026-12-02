@@ -36,6 +36,10 @@
                 <select name="currencies" th:field="*{currency}">
                     <option value="EUR">EUR</option>
                     <option value="USD">USD</option>
+                    <option value="GBP">GBP</option>
+                    <option value="JPY">JPY</option>
+                    <option value="CHF">CHF</option>
+
                 </select><br>
                     Start date: <input type="date" th:field="*{startDate}"  th:max="${#temporals.format(#temporals.createNow(), 'yyyy-MM-dd')}" required><br>
                     End date:   <input type="date" th:field="*{endDate}"    th:max="${#temporals.format(#temporals.createNow(), 'yyyy-MM-dd')}" required><br>

@@ -1,10 +1,44 @@
 <!DOCTYPE html>
-<html lang="en">
+<html xmlns:th="http://www.thymeleaf.org" lang="hu">
 <head>
-    <meta charset="UTF-8">
-    <title>Title</title>
+<title>ActualPrices</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
+<link rel="stylesheet" href="/assets/css/main.css" />
 </head>
-<body>
+<body class="is-preload">
+    <div id="page-wrapper">
+        <div th:replace="~{menu :: menu}"></div>
 
+        <section id="main">
+            <div class="container">
+        <h2>Pénzügyi eszköz kiválasztása</h2>
+        <form action="#" th:action="@{/forex/actual_prices}" th:object="${par}" method="post">
+            <select name="instruments" th:field="*{instrument}">
+                <option value="EUR_USD">EUR_USD</option>
+                <option value="USD_CHF">USD_CHF</option>
+                <option value="GBP_USD">GBP_USD</option>
+                <option value="USD_JPY">USD_JPY</option>
+    </select>
+    <input type="submit" value="Submit">
+</form>
+            </div>
+        </section>
+        <footer id="footer">
+            <div class="container">
+                <div th:replace="~{menu :: footer}"></div>
+            </div>
+        </footer>
+
+    </div>
+
+
+    <script src="/assets/js/jquery.min.js"></script>
+    <script src="/assets/js/jquery.dropotron.min.js"></script>
+    <script src="/assets/js/jquery.scrolly.min.js"></script>
+    <script src="/assets/js/browser.min.js"></script>
+    <script src="/assets/js/breakpoints.min.js"></script>
+    <script src="/assets/js/util.js"></script>
+    <script src="/assets/js/main.js"></script>
 </body>
 </html>
