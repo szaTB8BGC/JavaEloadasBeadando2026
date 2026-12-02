@@ -32,6 +32,18 @@ import com.oanda.v20.instrument.InstrumentCandlesRequest;
 import com.oanda.v20.instrument.InstrumentCandlesResponse;
 import com.oanda.v20.primitives.InstrumentName;
 import org.springframework.web.bind.annotation.RequestParam;
+import com.oanda.v20.order.MarketOrderRequest;
+import com.oanda.v20.order.OrderCreateRequest;
+import com.oanda.v20.order.OrderCreateResponse;
+import com.oanda.v20.order.OrderType;
+import com.oanda.v20.order.TimeInForce;
+import com.oanda.v20.order.OrderPositionFill;
+import com.oanda.v20.trade.Trade;
+import com.oanda.v20.trade.TradeListOpenResponse;
+import com.oanda.v20.trade.TradeID;
+import com.oanda.v20.trade.TradeCloseRequest;
+import com.oanda.v20.trade.TradeCloseResponse;
+import com.oanda.v20.trade.TradeSpecifier;
 
 
 
@@ -185,6 +197,214 @@ public class Controllers {
         model.addAttribute("candles", candles);
 
         return "result_historical_prices";
+    }
+
+
+    @GetMapping("/forex/nyit")
+    public String open_position() {
+        return "form_open_position";
+    }
+
+    @PostMapping("/forex/nyit")
+    public String open_position2(
+            @RequestParam("instrument") String instrument,
+            @RequestParam("direction") String direction,
+            @RequestParam("units") long units,
+            Model model) {
+
+        model.addAttribute("instrument", instrument);
+        model.addAttribute("direction", direction);
+        model.addAttribute("units", units);
+
+        // Kizárólag demószámla használata
+        if (!"https://api-fxpractice.oanda.com".equals(Config.URL)) {
+            model.addAttribute("error",
+                    "Csak Oanda demószámla használható!");
+            return "result_open_position";
+        }
+
+        // Bemeneti adatok ellenőrzése
+        if (units <= 0 ||
+                !List.of("LONG", "SHORT").contains(direction) ||
+                !List.of("EUR_USD", "USD_CHF",
+                        "GBP_USD", "USD_JPY").contains(instrument)) {
+
+            model.addAttribute("error",
+                    "Érvénytelen pozíciónyitási adatok!");
+
+            return "result_open_position";
+        }
+
+        try {
+            Context ctx = new Context(Config.URL, Config.TOKEN);
+
+            long signedUnits = direction.equals("SHORT")
+                    ? -units : units;
+
+            MarketOrderRequest marketOrder =
+                    new MarketOrderRequest();
+
+            marketOrder.setType(OrderType.MARKET);
+            marketOrder.setInstrument(instrument);
+            marketOrder.setUnits(String.valueOf(signedUnits));
+            marketOrder.setTimeInForce(TimeInForce.FOK);
+            marketOrder.setPositionFill(
+                    OrderPositionFill.OPEN_ONLY);
+
+            OrderCreateRequest request =
+                    new OrderCreateRequest(Config.ACCOUNTID);
+
+            request.setOrder(marketOrder);
+
+            OrderCreateResponse response =
+                    ctx.order.create(request);
+
+            if (response.getOrderFillTransaction() != null
+                    && response.getOrderFillTransaction().getId() != null
+                    && response.getOrderFillTransaction().getTradeOpened() != null) {
+
+                model.addAttribute("success",
+                        "Sikeres pozíciónyitás!");
+
+                model.addAttribute("result",
+                        response.getOrderFillTransaction()
+                                .toString());
+
+            } else if (response.getOrderCancelTransaction() != null
+                    && response.getOrderCancelTransaction().getReason() != null) {
+
+                model.addAttribute("error",
+                        "A megbízás törlésének oka: "
+                                + response.getOrderCancelTransaction().getReason());
+
+            } else {
+
+                model.addAttribute("error",
+                        "A megbízás nem teljesült. Ismeretlen ok.");
+
+            }
+
+        } catch (Exception e) {
+
+            model.addAttribute("error",
+                    "Hiba történt a pozíciónyitás során.");
+
+        }
+
+        return "result_open_position";
+    }
+
+
+    @GetMapping("/forex/poz")
+    public String open_positions(Model model) {
+
+        List<Trade> trades = new ArrayList<>();
+
+        try {
+            Context ctx = new Context(Config.URL, Config.TOKEN);
+
+            TradeListOpenResponse response =
+                    ctx.trade.listOpen(Config.ACCOUNTID);
+
+            if (response.getTrades() != null) {
+                trades = response.getTrades();
+            }
+
+        } catch (Exception e) {
+
+            model.addAttribute("error",
+                    "Hiba történt a nyitott ügyletek lekérdezésekor.");
+
+            e.printStackTrace();
+        }
+
+        model.addAttribute("trades", trades);
+        model.addAttribute("tradeCount", trades.size());
+
+        return "open_positions";
+    }
+
+
+    @GetMapping("/forex/zar")
+    public String close_position() {
+        return "form_close_position";
+    }
+
+    @PostMapping("/forex/zar")
+    public String close_position2(
+            @RequestParam("tradeId") String tradeId,
+            Model model) {
+
+        model.addAttribute("tradeId", tradeId);
+
+        // Kizárólag demószámla használata
+        if (!"https://api-fxpractice.oanda.com".equals(Config.URL)) {
+
+            model.addAttribute("error",
+                    "Csak Oanda demószámla használható!");
+
+            return "result_close_position";
+        }
+
+        // Trade ID ellenőrzése
+        if (!tradeId.matches("[1-9][0-9]*")) {
+
+            model.addAttribute("error",
+                    "Érvénytelen Trade ID!");
+
+            return "result_close_position";
+        }
+
+        try {
+
+            Context ctx = new Context(Config.URL, Config.TOKEN);
+
+            TradeCloseRequest request =
+                    new TradeCloseRequest(
+                            Config.ACCOUNTID,
+                            new TradeSpecifier(tradeId));
+
+            // A teljes ügylet lezárása
+            request.setUnits("ALL");
+
+            TradeCloseResponse response =
+                    ctx.trade.close(request);
+
+            if (response.getOrderFillTransaction() != null
+                    && response.getOrderFillTransaction().getId() != null) {
+
+                model.addAttribute("success",
+                        "Sikeres pozíciólezárás!");
+
+                model.addAttribute("result",
+                        response.getOrderFillTransaction()
+                                .toString());
+
+            } else if (response.getOrderCancelTransaction() != null
+                    && response.getOrderCancelTransaction().getReason() != null) {
+
+                model.addAttribute("error",
+                        "A megbízás törlésének oka: "
+                                + response.getOrderCancelTransaction()
+                                .getReason());
+
+            } else {
+
+                model.addAttribute("error",
+                        "A lezárás nem igazolható. "
+                                + "Ellenőrizze a nyitott ügyleteket!");
+
+            }
+
+        } catch (Exception e) {
+
+            model.addAttribute("error",
+                    "Hiba történt a pozíció lezárása során. "
+                            + "Ellenőrizze a nyitott ügyleteket!");
+
+        }
+
+        return "result_close_position";
     }
 
 }

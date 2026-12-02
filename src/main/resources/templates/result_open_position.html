@@ -1,10 +1,104 @@
 <!DOCTYPE html>
-<html lang="en">
+<html xmlns:th="http://www.thymeleaf.org" lang="hu">
 <head>
-  <meta charset="UTF-8">
-  <title>$Title$</title>
+    <title>Forex - Pozíciónyitás eredménye</title>
+    <meta charset="utf-8" />
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1" />
+    <link rel="stylesheet" href="/assets/css/main.css" />
 </head>
-<body>
-$END$
+
+<body class="is-preload">
+<div id="page-wrapper">
+
+    <div th:replace="~{menu :: menu}"></div>
+
+    <section id="main">
+        <div class="container">
+
+            <h2>Pozíciónyitás eredménye</h2>
+
+            <p><strong>Oanda demo kereskedés</strong></p>
+
+            <table>
+                <tbody>
+                <tr>
+                    <th>Instrumentum</th>
+                    <td th:text="${instrument}"></td>
+                </tr>
+
+                <tr>
+                    <th>Pozíció iránya</th>
+                    <td th:text="${direction}"
+                        th:style="${direction == 'LONG'
+                        ? 'color: green;'
+                        : 'color: red;'}">
+                    </td>
+                </tr>
+
+                <tr>
+                    <th>Mennyiség (Units)</th>
+                    <td th:text="${units}"></td>
+                </tr>
+                </tbody>
+            </table>
+
+            <!-- Sikeres pozíciónyitás -->
+            <div th:if="${success != null}"
+                 style="background-color: #e8f5e9;
+                        color: #2e7d32;
+                        padding: 20px;
+                        border-radius: 8px;
+                        margin-bottom: 20px;">
+
+                <h3 th:text="${success}"></h3>
+
+                <pre style="white-space: pre-wrap;
+                            overflow-wrap: anywhere;"
+                     th:text="${result}"></pre>
+
+            </div>
+
+            <!-- Sikertelen pozíciónyitás -->
+            <div th:if="${error != null}"
+                 style="background-color: #ffebee;
+                        color: #c62828;
+                        padding: 20px;
+                        border-radius: 8px;
+                        margin-bottom: 20px;">
+
+                <h3>Sikertelen pozíciónyitás</h3>
+
+                <p th:text="${error}"></p>
+
+            </div>
+
+            <a th:href="@{/forex/nyit}" class="button">
+                Új pozíció megnyitása
+            </a>
+
+            <a th:href="@{/}" class="button alt">
+                Vissza a főoldalra
+            </a>
+
+        </div>
+    </section>
+
+    <footer id="footer">
+        <div class="container">
+            <div th:replace="~{menu :: footer}"></div>
+        </div>
+    </footer>
+
+</div>
+
+<script src="/assets/js/jquery.min.js"></script>
+<script src="/assets/js/jquery.dropotron.min.js"></script>
+<script src="/assets/js/jquery.scrolly.min.js"></script>
+<script src="/assets/js/browser.min.js"></script>
+<script src="/assets/js/breakpoints.min.js"></script>
+<script src="/assets/js/util.js"></script>
+<script src="/assets/js/main.js"></script>
+
 </body>
 </html>

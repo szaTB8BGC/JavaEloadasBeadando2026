@@ -1,10 +1,89 @@
 <!DOCTYPE html>
-<html lang="en">
+<html xmlns:th="http://www.thymeleaf.org" lang="hu">
 <head>
-  <meta charset="UTF-8">
-  <title>$Title$</title>
+    <title>Forex - Pozíció megnyitása</title>
+    <meta charset="utf-8" />
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1" />
+    <link rel="stylesheet" href="/assets/css/main.css" />
 </head>
-<body>
-$END$
+
+<body class="is-preload">
+<div id="page-wrapper">
+
+    <div th:replace="~{menu :: menu}"></div>
+
+    <section id="main">
+        <div class="container">
+
+            <h2>Forex - Pozíció megnyitása</h2>
+
+            <p>Válassza ki az instrumentumot, a pozíció
+                irányát és a kereskedési mennyiséget.</p>
+
+            <p><strong>Oanda demo kereskedés</strong></p>
+
+            <form th:action="@{/forex/nyit}" method="post">
+
+                <label for="instrument">Instrumentum:</label>
+
+                <select id="instrument" name="instrument" required>
+                    <option value="EUR_USD">EUR/USD</option>
+                    <option value="USD_CHF">USD/CHF</option>
+                    <option value="GBP_USD">GBP/USD</option>
+                    <option value="USD_JPY">USD/JPY</option>
+                </select>
+
+                <br>
+
+                <label for="direction">Pozíció iránya:</label>
+
+                <select id="direction" name="direction" required>
+                    <option value="LONG">Long - Vétel</option>
+                    <option value="SHORT">Short - Eladás</option>
+                </select>
+
+                <br>
+
+                <label for="units">Mennyiség (Units):</label>
+
+                <input type="number"
+                       id="units"
+                       name="units"
+                       min="1"
+                       step="1"
+                       value="100"
+                       required />
+
+                <br>
+
+                <input type="submit"
+                       value="Pozíció megnyitása">
+
+                <a th:href="@{/}" class="button alt">
+                    Vissza a főoldalra
+                </a>
+
+            </form>
+
+        </div>
+    </section>
+
+    <footer id="footer">
+        <div class="container">
+            <div th:replace="~{menu :: footer}"></div>
+        </div>
+    </footer>
+
+</div>
+
+<script src="/assets/js/jquery.min.js"></script>
+<script src="/assets/js/jquery.dropotron.min.js"></script>
+<script src="/assets/js/jquery.scrolly.min.js"></script>
+<script src="/assets/js/browser.min.js"></script>
+<script src="/assets/js/breakpoints.min.js"></script>
+<script src="/assets/js/util.js"></script>
+<script src="/assets/js/main.js"></script>
+
 </body>
 </html>
