@@ -5,6 +5,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
     <link rel="stylesheet" href="/assets/css/main.css" />
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 </head>
 <body class="is-preload">
 <div id="page-wrapper">
@@ -13,9 +14,37 @@
 
     <section id="main">
         <div class="container">
-            <h2>Historical prices:</h2>
-            <p th:text="'Prices: ' + ${sendOut}"></p>
-            <a th:href="@{/soap}" class="button">Vissza az űrlapra</a>
+            <h2 th:text="${currency} + ' árfolyam (' + ${startDate} + ' – ' + ${endDate} + ')'">Árfolyamok</h2>
+
+            <p th:if="${error != null}" style="color: #c0392b; font-weight: bold;" th:text="${error}"></p>
+            <p th:if="${#lists.isEmpty(rates)}">A megadott időszakra nincs elérhető árfolyam.</p>
+
+            <div th:if="${!#lists.isEmpty(rates)}" style="margin-bottom: 3em;">
+                <canvas id="rateChart"></canvas>
+            </div>
+
+            <p><a th:href="@{/soap}" class="button">Vissza az űrlapra</a></p>
+
+            <div th:if="${!#lists.isEmpty(rates)}">
+                <table class="default">
+                    <thead>
+                    <tr>
+                        <th>Dátum</th>
+                        <th>Egység</th>
+                        <th>Deviza</th>
+                        <th>Árfolyam (HUF)</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    <tr th:each="r : ${rates}">
+                        <td th:text="${r.date}"></td>
+                        <td th:text="${r.unit}"></td>
+                        <td th:text="${r.curr}"></td>
+                        <td th:text="${r.value}"></td>
+                    </tr>
+                    </tbody>
+                </table>
+            </div>
         </div>
     </section>
 
@@ -27,6 +56,22 @@
 
 </div>
 
+<script th:inline="javascript" th:if="${!#lists.isEmpty(rates)}">
+    const labels = /*[[${dates}]]*/ [];
+    const dataValues = /*[[${values}]]*/ [];
+    const currency = /*[[${currency}]]*/ 'EUR';
+
+    new Chart(document.getElementById('rateChart'), {
+        type: 'line',
+        data: {
+            labels: labels,
+            datasets: [{
+                label: currency + ' / HUF',
+                data: dataValues
+            }]
+        }
+    });
+</script>
 <script src="/assets/js/jquery.min.js"></script>
 <script src="/assets/js/jquery.dropotron.min.js"></script>
 <script src="/assets/js/jquery.scrolly.min.js"></script>

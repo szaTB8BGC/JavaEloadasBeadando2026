@@ -8,6 +8,13 @@ import org.springframework.web.bind.annotation.PostMapping;
 import soapclient.MNBArfolyamServiceSoap;
 import soapclient.MNBArfolyamServiceSoapGetExchangeRatesStringFaultFaultMessage;
 import soapclient.MNBArfolyamServiceSoapImpl;
+import org.w3c.dom.Document;
+import org.w3c.dom.Element;
+import org.w3c.dom.NodeList;
+import javax.xml.parsers.DocumentBuilderFactory;
+import java.io.ByteArrayInputStream;
+import java.nio.charset.StandardCharsets;
+import java.util.*;
 
 @Controller
 public class Controllers {
@@ -29,16 +36,55 @@ public class Controllers {
         MNBArfolyamServiceSoapImpl impl = new MNBArfolyamServiceSoapImpl();
         MNBArfolyamServiceSoap service = impl.getCustomBindingMNBArfolyamServiceSoap();
 
-        String strOut = "Currency: " + messagePrice.getCurrency()
-                + "; Start date: " + messagePrice.getStartDate()
-                + "; End date: " + messagePrice.getEndDate() + "; ";
-        strOut += service.getExchangeRates(
+        String xml = service.getExchangeRates(
                 messagePrice.getStartDate(),
                 messagePrice.getEndDate(),
                 messagePrice.getCurrency()
         );
 
-        model.addAttribute("sendOut", strOut);
+        List<String> dates = new ArrayList<>();
+        List<Double> values = new ArrayList<>();
+        List<LinkedHashMap<String, String>> rates = new ArrayList<>();
+
+        try {
+            Document doc = DocumentBuilderFactory.newInstance()
+                    .newDocumentBuilder()
+                    .parse(new ByteArrayInputStream(xml.getBytes(StandardCharsets.UTF_8)));
+
+            NodeList dayNodes = doc.getElementsByTagName("Day");
+            for (int i = 0; i < dayNodes.getLength(); i++) {
+                Element dayEl = (Element) dayNodes.item(i);
+                String date = dayEl.getAttribute("date");
+                NodeList rateNodes = dayEl.getElementsByTagName("Rate");
+                if (rateNodes.getLength() > 0) {
+                    Element rateEl = (Element) rateNodes.item(0);
+                    String rawValue = rateEl.getTextContent();
+
+                    dates.add(date);
+                    values.add(Double.parseDouble(rawValue.replace(",", ".")));
+
+                    LinkedHashMap<String, String> row = new LinkedHashMap<>();
+                    row.put("date", date);
+                    row.put("unit", rateEl.getAttribute("unit"));
+                    row.put("curr", rateEl.getAttribute("curr"));
+                    row.put("value", rawValue);
+                    rates.add(row);
+                }
+            }
+
+            Collections.reverse(dates);
+            Collections.reverse(values);
+            Collections.reverse(rates);
+        } catch (Exception e) {
+            model.addAttribute("error", "Hiba az XML feldolgozásakor: " + e.getMessage());
+        }
+
+        model.addAttribute("currency", messagePrice.getCurrency());
+        model.addAttribute("startDate", messagePrice.getStartDate());
+        model.addAttribute("endDate", messagePrice.getEndDate());
+        model.addAttribute("dates", dates);
+        model.addAttribute("values", values);
+        model.addAttribute("rates", rates);
         return "result";
     }
 }
