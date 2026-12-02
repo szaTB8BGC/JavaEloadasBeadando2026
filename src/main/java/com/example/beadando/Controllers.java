@@ -5,6 +5,7 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.ResponseBody;
 import soapclient.MNBArfolyamServiceSoap;
 import soapclient.MNBArfolyamServiceSoapGetExchangeRatesStringFaultFaultMessage;
 import soapclient.MNBArfolyamServiceSoapImpl;
@@ -15,6 +16,8 @@ import javax.xml.parsers.DocumentBuilderFactory;
 import java.io.ByteArrayInputStream;
 import java.nio.charset.StandardCharsets;
 import java.util.*;
+import com.oanda.v20.Context;
+import com.oanda.v20.account.AccountSummary;
 
 @Controller
 public class Controllers {
@@ -87,4 +90,17 @@ public class Controllers {
         model.addAttribute("rates", rates);
         return "result";
     }
+    @GetMapping("/forex/account_info")
+    @ResponseBody
+    public AccountSummary f1() {
+        Context ctx = new Context(Config.URL,Config.TOKEN);
+        try {
+            AccountSummary summary = ctx.account.summary(Config.ACCOUNTID).getAccount();
+            return summary;
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+        return null;
+    }
+
 }
