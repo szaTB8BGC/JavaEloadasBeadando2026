@@ -135,24 +135,89 @@ public class Controllers {
         return "form_actual_prices";
     }
 
+
     @PostMapping("/forex/actual_prices")
-    public String actual_prices2(@ModelAttribute MessageActPrice messageActPrice, Model model) {
-        Context ctx = new Context(Config.URL, Config.TOKEN);
-        String strOut = "";
-        List<String> instruments = new ArrayList<>();
-        instruments.add(messageActPrice.getInstrument());
+    public String actual_prices2(
+            @ModelAttribute MessageActPrice messageActPrice,
+            Model model) {
+
+        String instrument = messageActPrice.getInstrument();
+
+        model.addAttribute("instr", instrument);
+
         try {
-            PricingGetRequest request = new PricingGetRequest(Config.ACCOUNTID, instruments);
-            PricingGetResponse resp = ctx.pricing.get(request);
-            for (ClientPrice price : resp.getPrices())
-                strOut += price + "\n";
+            Context ctx = new Context(Config.URL, Config.TOKEN);
+
+            List<String> instruments = new ArrayList<>();
+            instruments.add(instrument);
+
+            PricingGetRequest request =
+                    new PricingGetRequest(
+                            Config.ACCOUNTID, instruments);
+
+            PricingGetResponse resp =
+                    ctx.pricing.get(request);
+
+            if (resp.getPrices() == null
+                    || resp.getPrices().isEmpty()) {
+
+                model.addAttribute("error",
+                        "Nem érhető el árfolyamadat.");
+
+                return "result_actual_prices";
+            }
+
+            ClientPrice price = resp.getPrices().getFirst();
+
+            if (price.getBids() == null
+                    || price.getBids().isEmpty()
+                    || price.getAsks() == null
+                    || price.getAsks().isEmpty()) {
+
+                model.addAttribute("error",
+                        "Nem érhető el vételi vagy eladási árfolyam.");
+
+                return "result_actual_prices";
+            }
+
+            java.math.BigDecimal bid =
+                    new java.math.BigDecimal(
+                            price.getBids().getFirst()
+                                    .getPrice().toString());
+
+            java.math.BigDecimal ask =
+                    new java.math.BigDecimal(
+                            price.getAsks().getFirst()
+                                    .getPrice().toString());
+
+            java.math.BigDecimal spread = ask.subtract(bid);
+
+            java.math.BigDecimal pipSize =
+                    new java.math.BigDecimal(
+                            instrument.endsWith("_JPY")
+                                    ? "0.01" : "0.0001");
+
+            java.math.BigDecimal spreadPips =
+                    spread.divide(pipSize);
+
+            model.addAttribute("bid", bid.toPlainString());
+            model.addAttribute("ask", ask.toPlainString());
+            model.addAttribute("spread", spread.toPlainString());
+            model.addAttribute("spreadPips", spreadPips.toPlainString());
+            model.addAttribute("time", price.getTime());
+            model.addAttribute("tradeable",
+                    Boolean.TRUE.equals(price.getTradeable()));
+
         } catch (Exception e) {
-            throw new RuntimeException(e);
+
+            model.addAttribute("error",
+                    "Hiba történt az árfolyam lekérdezésekor.");
+
         }
-        model.addAttribute("instr", messageActPrice.getInstrument());
-        model.addAttribute("price", strOut);
+
         return "result_actual_prices";
     }
+
 
 
     @GetMapping("/forex/histar")
@@ -259,16 +324,47 @@ public class Controllers {
             OrderCreateResponse response =
                     ctx.order.create(request);
 
+
             if (response.getOrderFillTransaction() != null
                     && response.getOrderFillTransaction().getId() != null
                     && response.getOrderFillTransaction().getTradeOpened() != null) {
 
+                var fill = response.getOrderFillTransaction();
+                var trade = fill.getTradeOpened();
+
                 model.addAttribute("success",
                         "Sikeres pozíciónyitás!");
 
+                model.addAttribute("tradeId",
+                        trade.getTradeID());
+
+                model.addAttribute("transactionId",
+                        fill.getId());
+
+                model.addAttribute("orderId",
+                        fill.getOrderID());
+
+                model.addAttribute("price",
+                        trade.getPrice());
+
+                model.addAttribute("executedUnits",
+                        trade.getUnits());
+
+                model.addAttribute("time",
+                        fill.getTime());
+
+                model.addAttribute("reason",
+                        fill.getReason());
+
+                model.addAttribute("accountBalance",
+                        fill.getAccountBalance());
+
+                model.addAttribute("initialMargin",
+                        trade.getInitialMarginRequired());
+
                 model.addAttribute("result",
-                        response.getOrderFillTransaction()
-                                .toString());
+                        fill.toString());
+
 
             } else if (response.getOrderCancelTransaction() != null
                     && response.getOrderCancelTransaction().getReason() != null) {
@@ -370,15 +466,51 @@ public class Controllers {
             TradeCloseResponse response =
                     ctx.trade.close(request);
 
+
             if (response.getOrderFillTransaction() != null
                     && response.getOrderFillTransaction().getId() != null) {
+
+                var fill = response.getOrderFillTransaction();
 
                 model.addAttribute("success",
                         "Sikeres pozíciólezárás!");
 
+                model.addAttribute("instrument",
+                        fill.getInstrument());
+
+                model.addAttribute("transactionId",
+                        fill.getId());
+
+                model.addAttribute("orderId",
+                        fill.getOrderID());
+
+                model.addAttribute("closedUnits",
+                        fill.getUnits());
+
+                model.addAttribute("price",
+                        fill.getPrice());
+
+                model.addAttribute("time",
+                        fill.getTime());
+
+                model.addAttribute("realizedPL",
+                        fill.getPl());
+
+                model.addAttribute("financing",
+                        fill.getFinancing());
+
+                model.addAttribute("commission",
+                        fill.getCommission());
+
+                model.addAttribute("accountBalance",
+                        fill.getAccountBalance());
+
+                model.addAttribute("reason",
+                        fill.getReason());
+
                 model.addAttribute("result",
-                        response.getOrderFillTransaction()
-                                .toString());
+                        fill.toString());
+
 
             } else if (response.getOrderCancelTransaction() != null
                     && response.getOrderCancelTransaction().getReason() != null) {

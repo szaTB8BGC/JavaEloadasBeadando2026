@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html xmlns:th="http://www.thymeleaf.org" lang="hu">
 <head>
@@ -6,6 +7,215 @@
     <meta name="viewport"
           content="width=device-width, initial-scale=1" />
     <link rel="stylesheet" href="/assets/css/main.css" />
+
+    <style>
+        .price-dashboard {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding-top: 40px;
+            text-align: left;
+        }
+
+        .dashboard-header {
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 4px solid #b4d7a8;
+        }
+
+        .dashboard-header h2 {
+            margin-bottom: 10px;
+        }
+
+        .dashboard-header p {
+            margin: 0;
+            color: #78847c;
+        }
+
+        .demo-label {
+            display: inline-block;
+            background: #e8f5e9;
+            color: #47764a;
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+
+        .instrument-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        .instrument-name {
+            font-size: 36px;
+            font-weight: bold;
+            color: #34483a;
+        }
+
+        .market-status {
+            padding: 8px 18px;
+            border-radius: 20px;
+            font-size: 14px;
+            font-weight: bold;
+        }
+
+        .market-open {
+            background: #e8f5e9;
+            color: #388e3c;
+        }
+
+        .market-closed {
+            background: #ffebee;
+            color: #c62828;
+        }
+
+        .price-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .price-card {
+            background: #f7faf7;
+            border: 1px solid #dce5dc;
+            border-radius: 12px;
+            padding: 30px;
+            box-shadow: 0 3px 12px rgba(0, 0, 0, 0.05);
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .price-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
+        }
+
+        .bid-card {
+            border-left: 5px solid #d98282;
+        }
+
+        .ask-card {
+            border-left: 5px solid #8fbd83;
+        }
+
+        .spread-card {
+            grid-column: span 2;
+            border-left: 5px solid #b4d7a8;
+        }
+
+        .price-label {
+            display: block;
+            color: #78847c;
+            font-size: 15px;
+            margin-bottom: 15px;
+        }
+
+        .price-value {
+            display: block;
+            font-size: 36px;
+            line-height: 1.3;
+            font-weight: bold;
+            overflow-wrap: anywhere;
+        }
+
+        .bid-value {
+            color: #c44b4b;
+        }
+
+        .ask-value {
+            color: #47764a;
+        }
+
+        .spread-value {
+            color: #34483a;
+        }
+
+        .price-description {
+            display: block;
+            font-size: 14px;
+            color: #78847c;
+            margin-top: 12px;
+        }
+
+        .summary-panel {
+            background: #ffffff;
+            border: 1px solid #dce5dc;
+            border-radius: 12px;
+            padding: 25px;
+            margin-bottom: 25px;
+        }
+
+        .summary-panel h3 {
+            margin-bottom: 20px;
+        }
+
+        .detail-row {
+            display: flex;
+            justify-content: space-between;
+            gap: 15px;
+            padding: 14px 0;
+            border-top: 1px solid #e8ece8;
+            overflow-wrap: anywhere;
+        }
+
+        .positive {
+            color: #388e3c;
+        }
+
+        .negative {
+            color: #d32f2f;
+        }
+
+        .error-panel {
+            background: #ffebee;
+            color: #c62828;
+            border-left: 5px solid #d32f2f;
+            border-radius: 12px;
+            padding: 25px;
+            margin-bottom: 25px;
+        }
+
+        .dashboard-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 25px;
+        }
+
+        @media (max-width: 736px) {
+
+            .price-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .spread-card {
+                grid-column: span 1;
+            }
+
+            .price-value {
+                font-size: 28px;
+            }
+
+            .instrument-name {
+                font-size: 28px;
+            }
+
+            .detail-row {
+                flex-direction: column;
+                gap: 5px;
+            }
+
+            .dashboard-actions a {
+                width: 100%;
+                text-align: center;
+            }
+        }
+    </style>
 </head>
 
 <body class="is-preload">
@@ -15,29 +225,160 @@
 
     <section id="main">
         <div class="container">
+            <div class="price-dashboard">
 
-            <h2>Aktuális árfolyam</h2>
+                <div class="dashboard-header">
 
-            <p>
-                Kiválasztott instrumentum:
-                <strong th:text="${instr}"></strong>
-            </p>
+                    <span class="demo-label">
+                        OANDA DEMO
+                    </span>
 
-            <div class="box">
-                <pre style="white-space: pre-wrap;"
-                     th:text="${price}"></pre>
+                    <h2>Aktuális árfolyam</h2>
+
+                    <p>
+                        Devizapiaci árfolyamok áttekintése
+                    </p>
+
+                </div>
+
+                <div th:if="${error != null}"
+                     class="error-panel">
+
+                    <h3>Sikertelen lekérdezés</h3>
+
+                    <p th:text="${error}"></p>
+
+                </div>
+
+                <div th:if="${error == null and bid != null and ask != null}">
+
+                    <div class="instrument-header">
+
+                        <span class="instrument-name"
+                              th:text="${#strings.replace(instr, '_', '/')}">
+                        </span>
+
+                        <span class="market-status"
+                              th:classappend="${tradeable ? 'market-open' : 'market-closed'}"
+                              th:text="${tradeable ? 'Kereskedhető' : 'Nem kereskedhető'}">
+                        </span>
+
+                    </div>
+
+                    <div class="price-grid">
+
+                        <div class="price-card bid-card">
+
+                            <span class="price-label">
+                                Eladási ár (Bid)
+                            </span>
+
+                            <strong class="price-value bid-value"
+                                    th:text="${bid}">
+                            </strong>
+
+                            <span class="price-description">
+                                A piacon elérhető eladási árfolyam
+                            </span>
+
+                        </div>
+
+                        <div class="price-card ask-card">
+
+                            <span class="price-label">
+                                Vételi ár (Ask)
+                            </span>
+
+                            <strong class="price-value ask-value"
+                                    th:text="${ask}">
+                            </strong>
+
+                            <span class="price-description">
+                                A piacon elérhető vételi árfolyam
+                            </span>
+
+                        </div>
+
+                        <div class="price-card spread-card">
+
+                            <span class="price-label">
+                                Spread
+                            </span>
+
+                            <strong class="price-value spread-value"
+                                    th:text="${spread}">
+                            </strong>
+
+                            <span class="price-description">
+                                Vételi és eladási árfolyam különbsége:
+                                <strong th:text="${spreadPips + ' pip'}">
+                                </strong>
+                            </span>
+
+                        </div>
+
+                    </div>
+
+                    <div class="summary-panel">
+
+                        <h3>Árfolyam részletei</h3>
+
+                        <div class="detail-row">
+                            <span>Instrumentum</span>
+                            <strong th:text="${instr}"></strong>
+                        </div>
+
+                        <div class="detail-row">
+                            <span>Adatszolgáltató</span>
+                            <strong>Oanda</strong>
+                        </div>
+
+                        <div class="detail-row">
+                            <span>Kereskedési állapot</span>
+
+                            <strong
+                                    th:class="${tradeable ? 'positive' : 'negative'}"
+                                    th:text="${tradeable ? 'Aktív' : 'Inaktív'}">
+                            </strong>
+                        </div>
+
+                        <div class="detail-row">
+                            <span>Spread pipben</span>
+
+                            <strong
+                                    th:text="${spreadPips + ' pip'}">
+                            </strong>
+                        </div>
+
+                        <div class="detail-row">
+                            <span>Árfolyam időpontja (UTC)</span>
+                            <strong th:text="${time}"></strong>
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <div class="dashboard-actions">
+
+                    <a th:href="@{/forex/actual_prices}"
+                       class="button">
+                        Új lekérdezés
+                    </a>
+
+                    <a th:href="@{/forex/histar}"
+                       class="button alt">
+                        Historikus árfolyamok
+                    </a>
+
+                    <a th:href="@{/}"
+                       class="button alt">
+                        Vissza a főoldalra
+                    </a>
+
+                </div>
+
             </div>
-
-            <a th:href="@{/forex/actual_prices}"
-               class="button">
-                Új lekérdezés
-            </a>
-
-            <a th:href="@{/}"
-               class="button alt">
-                Főoldal
-            </a>
-
         </div>
     </section>
 

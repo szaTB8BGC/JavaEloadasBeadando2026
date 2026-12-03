@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html xmlns:th="http://www.thymeleaf.org" lang="hu">
 <head>
@@ -6,6 +7,250 @@
     <meta name="viewport"
           content="width=device-width, initial-scale=1" />
     <link rel="stylesheet" href="/assets/css/main.css" />
+
+    <style>
+        .positions-dashboard {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding-top: 40px;
+            text-align: left;
+        }
+
+        .dashboard-header {
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 4px solid #b4d7a8;
+        }
+
+        .dashboard-header h2 {
+            margin-bottom: 10px;
+        }
+
+        .dashboard-header p {
+            margin: 0;
+            color: #78847c;
+        }
+
+        .demo-label {
+            display: inline-block;
+            background: #e8f5e9;
+            color: #47764a;
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+
+        .positions-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .position-card {
+            background: #f7faf7;
+            border: 1px solid #dce5dc;
+            border-left: 5px solid #b4d7a8;
+            border-radius: 12px;
+            padding: 25px;
+            box-shadow: 0 3px 12px rgba(0, 0, 0, 0.05);
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .position-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
+        }
+
+        .position-label {
+            display: block;
+            color: #78847c;
+            font-size: 15px;
+            margin-bottom: 12px;
+        }
+
+        .position-value {
+            display: block;
+            color: #34483a;
+            font-size: 30px;
+            font-weight: bold;
+            line-height: 1.3;
+        }
+
+        .table-panel {
+            background: #ffffff;
+            border: 1px solid #dce5dc;
+            border-radius: 12px;
+            padding: 25px;
+            margin-bottom: 30px;
+            box-shadow: 0 3px 12px rgba(0, 0, 0, 0.05);
+        }
+
+        .table-panel h3 {
+            margin-bottom: 10px;
+        }
+
+        .table-description {
+            color: #78847c;
+            font-size: 14px;
+            margin-bottom: 25px;
+        }
+
+        .table-wrapper {
+            overflow-x: auto;
+            border: 1px solid #dce5dc;
+            border-radius: 10px;
+        }
+
+        .positions-table {
+            width: 100%;
+            min-width: 950px;
+            border-collapse: collapse;
+            margin: 0;
+            font-size: 15px;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .positions-table thead {
+            background: #e8f0e5;
+        }
+
+        .positions-table th {
+            padding: 17px 14px;
+            text-align: left;
+            font-weight: bold;
+            color: #34483a;
+            white-space: nowrap;
+            border-bottom: 2px solid #b4d7a8;
+        }
+
+        .positions-table td {
+            padding: 18px 14px;
+            border-bottom: 1px solid #e8ece8;
+            white-space: nowrap;
+        }
+
+        .positions-table tbody tr:nth-child(even) {
+            background: #f5f8f5;
+        }
+
+        .positions-table tbody tr:hover {
+            background: #e8f3e5;
+        }
+
+        .positions-table tbody tr:last-child td {
+            border-bottom: none;
+        }
+
+        .positions-table .number-cell {
+            text-align: right;
+        }
+
+        .trade-id {
+            color: #34483a;
+            font-weight: bold;
+        }
+
+        .instrument-cell {
+            color: #34483a;
+            font-weight: bold;
+        }
+
+        .direction-label {
+            display: inline-block;
+            padding: 5px 14px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: bold;
+        }
+
+        .long-label {
+            background: #e8f5e9;
+            color: #388e3c;
+        }
+
+        .short-label {
+            background: #ffebee;
+            color: #c62828;
+        }
+
+        .positive {
+            color: #388e3c;
+            font-weight: bold;
+        }
+
+        .negative {
+            color: #c44b4b;
+            font-weight: bold;
+        }
+
+        .date-cell {
+            font-size: 14px;
+            color: #59665f;
+        }
+
+        .empty-panel {
+            text-align: center;
+            background: #f7faf7;
+            border: 1px dashed #b4d7a8;
+            border-radius: 12px;
+            padding: 50px 20px;
+        }
+
+        .empty-icon {
+            font-size: 40px;
+            color: #65916b;
+            margin-bottom: 20px;
+        }
+
+        .empty-panel h3 {
+            color: #34483a;
+            margin-bottom: 10px;
+        }
+
+        .empty-panel p {
+            color: #78847c;
+            margin-bottom: 25px;
+        }
+
+        .error-panel {
+            background: #ffebee;
+            color: #c62828;
+            border-left: 5px solid #d32f2f;
+            border-radius: 12px;
+            padding: 25px;
+            margin-bottom: 25px;
+        }
+
+        .dashboard-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 25px;
+        }
+
+        @media (max-width: 736px) {
+
+            .positions-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .position-value {
+                font-size: 24px;
+            }
+
+            .table-panel {
+                padding: 15px;
+            }
+
+            .dashboard-actions a {
+                width: 100%;
+                text-align: center;
+            }
+        }
+    </style>
 </head>
 
 <body class="is-preload">
@@ -15,90 +260,204 @@
 
     <section id="main">
         <div class="container">
+            <div class="positions-dashboard">
 
-            <h2>Nyitott pozíciók</h2>
+                <div class="dashboard-header">
 
-            <p><strong>Oanda demo kereskedés</strong></p>
+                    <span class="demo-label">
+                        OANDA DEMO
+                    </span>
 
-            <div th:if="${error != null}"
-                 style="color: red;">
-                <p th:text="${error}"></p>
-            </div>
+                    <h2>Nyitott pozíciók</h2>
 
-            <div th:if="${error == null}">
+                    <p>
+                        Aktív kereskedési ügyletek áttekintése
+                    </p>
 
-                <p>
-                    Nyitott ügyletek száma:
-                    <strong th:text="${tradeCount}"></strong>
-                </p>
+                </div>
 
-                <div style="overflow-x: auto;">
+                <div th:if="${error != null}"
+                     class="error-panel">
 
-                    <table>
-                        <thead>
-                        <tr>
-                            <th>Trade ID</th>
-                            <th>Instrumentum</th>
-                            <th>Irány</th>
-                            <th>Mennyiség</th>
-                            <th>Nyitási ár</th>
-                            <th>Nyitás időpontja</th>
-                            <th>Nem realizált eredmény</th>
-                        </tr>
-                        </thead>
+                    <h3>Sikertelen lekérdezés</h3>
 
-                        <tbody>
-                        <tr th:each="trade : ${trades}">
+                    <p th:text="${error}"></p>
 
-                            <td th:text="${trade.id}"></td>
+                </div>
 
-                            <td th:text="${trade.instrument}"></td>
+                <div th:if="${error == null}">
 
-                            <td th:text="${#strings.startsWith(
-                                trade.currentUnits.toString(), '-')
-                                ? 'SHORT' : 'LONG'}"
-                                th:style="${#strings.startsWith(
-                                trade.currentUnits.toString(), '-')
-                                ? 'color: red;' : 'color: green;'}">
-                            </td>
+                    <!-- Információs kártyák -->
 
-                            <td th:text="${trade.currentUnits}"></td>
+                    <div class="positions-grid">
 
-                            <td th:text="${trade.price}"></td>
+                        <div class="position-card">
 
-                            <td th:text="${trade.openTime}"></td>
+                            <span class="position-label">
+                                Nyitott ügyletek száma
+                            </span>
 
-                            <td th:text="${trade.unrealizedPL}"
-                                th:style="${#strings.startsWith(
-                                trade.unrealizedPL.toString(), '-')
-                                ? 'color: red;' : 'color: green;'}">
-                            </td>
+                            <strong class="position-value"
+                                    th:text="${tradeCount}">
+                            </strong>
 
-                        </tr>
+                        </div>
 
-                        <tr th:if="${#lists.isEmpty(trades)}">
-                            <td colspan="7">
-                                Jelenleg nincs nyitott ügylet.
-                            </td>
-                        </tr>
+                        <div class="position-card">
 
-                        </tbody>
-                    </table>
+                            <span class="position-label">
+                                Kereskedési környezet
+                            </span>
+
+                            <strong class="position-value">
+                                Oanda Demo
+                            </strong>
+
+                        </div>
+
+                    </div>
+
+                    <!-- Nyitott ügyletek táblázata -->
+
+                    <div class="table-panel"
+                         th:if="${not #lists.isEmpty(trades)}">
+
+                        <h3>Aktív ügyletek</h3>
+
+                        <p class="table-description">
+                            A demószámlán jelenleg nyitott
+                            kereskedési ügyletek adatai.
+                        </p>
+
+                        <div class="table-wrapper">
+
+                            <table class="positions-table">
+
+                                <thead>
+                                <tr>
+                                    <th>Trade ID</th>
+                                    <th>Instrumentum</th>
+                                    <th>Irány</th>
+                                    <th class="number-cell">Mennyiség</th>
+                                    <th class="number-cell">Nyitási ár</th>
+                                    <th>Nyitás időpontja (UTC)</th>
+                                    <th class="number-cell">Nem realizált eredmény</th>
+                                </tr>
+                                </thead>
+
+                                <tbody>
+
+                                <tr th:each="trade : ${trades}">
+
+                                    <td class="trade-id"
+                                        th:text="${trade.id}">
+                                    </td>
+
+                                    <td class="instrument-cell"
+                                        th:text="${#strings.replace(
+                                        trade.instrument.toString(),
+                                        '_', '/')}">
+                                    </td>
+
+                                    <td>
+
+                                        <span class="direction-label"
+                                              th:classappend="${#strings.startsWith(
+                                              trade.currentUnits.toString(), '-')
+                                              ? 'short-label' : 'long-label'}"
+                                              th:text="${#strings.startsWith(
+                                              trade.currentUnits.toString(), '-')
+                                              ? 'SHORT' : 'LONG'}">
+                                        </span>
+
+                                    </td>
+
+                                    <td class="number-cell"
+                                        th:text="${trade.currentUnits}">
+                                    </td>
+
+                                    <td class="number-cell"
+                                        th:text="${trade.price}">
+                                    </td>
+
+                                    <td class="date-cell"
+                                        th:text="${#strings.replace(
+                                        #strings.substring(
+                                        trade.openTime.toString(), 0, 19),
+                                        'T', ' ')}">
+                                    </td>
+
+                                    <td class="number-cell"
+                                        th:classappend="${trade.unrealizedPL != null
+                                        ? (#strings.startsWith(
+                                        trade.unrealizedPL.toString(), '-')
+                                        ? 'negative' : 'positive') : ''}"
+                                        th:text="${trade.unrealizedPL != null
+                                        ? trade.unrealizedPL : '—'}">
+                                    </td>
+
+                                </tr>
+
+                                </tbody>
+
+                            </table>
+
+                        </div>
+
+                    </div>
+
+                    <!-- Üres állapot -->
+
+                    <div class="empty-panel"
+                         th:if="${#lists.isEmpty(trades)}">
+
+                        <div class="empty-icon">
+                            ✓
+                        </div>
+
+                        <h3>Jelenleg nincs nyitott ügylet</h3>
+
+                        <p>
+                            A demószámlán nincs aktív
+                            kereskedési pozíció.
+                        </p>
+
+                        <a th:href="@{/forex/nyit}"
+                           class="button">
+                            Új pozíció megnyitása
+                        </a>
+
+                    </div>
+
+                </div>
+
+                <!-- Navigációs gombok -->
+
+                <div class="dashboard-actions">
+
+                    <a th:href="@{/forex/poz}"
+                       class="button">
+                        Frissítés
+                    </a>
+
+                    <a th:href="@{/forex/nyit}"
+                       class="button alt">
+                        Új pozíció
+                    </a>
+
+                    <a th:href="@{/forex/zar}"
+                       class="button alt">
+                        Pozíció lezárása
+                    </a>
+
+                    <a th:href="@{/}"
+                       class="button alt">
+                        Vissza a főoldalra
+                    </a>
 
                 </div>
 
             </div>
-
-            <br>
-
-            <a th:href="@{/forex/poz}" class="button">
-                Frissítés
-            </a>
-
-            <a th:href="@{/}" class="button alt">
-                Vissza a főoldalra
-            </a>
-
         </div>
     </section>
 

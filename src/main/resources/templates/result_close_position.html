@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html xmlns:th="http://www.thymeleaf.org" lang="hu">
 <head>
@@ -6,6 +7,249 @@
     <meta name="viewport"
           content="width=device-width, initial-scale=1" />
     <link rel="stylesheet" href="/assets/css/main.css" />
+
+    <style>
+        .close-dashboard {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding-top: 40px;
+            text-align: left;
+        }
+
+        .dashboard-header {
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 4px solid #b4d7a8;
+        }
+
+        .dashboard-header h2 {
+            margin-bottom: 10px;
+        }
+
+        .dashboard-header p {
+            margin: 0;
+            color: #78847c;
+        }
+
+        .demo-label {
+            display: inline-block;
+            background: #e8f5e9;
+            color: #47764a;
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+
+        .success-panel {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            background: #e8f5e9;
+            border: 1px solid #c8e6c9;
+            border-left: 5px solid #65916b;
+            border-radius: 12px;
+            padding: 25px;
+            margin-bottom: 30px;
+        }
+
+        .success-icon {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            width: 55px;
+            height: 55px;
+            background: #65916b;
+            color: #ffffff;
+            border-radius: 50%;
+            font-size: 28px;
+            font-weight: bold;
+        }
+
+        .success-panel h3 {
+            color: #47764a;
+            margin: 0 0 5px 0;
+        }
+
+        .success-panel p {
+            color: #47764a;
+            margin: 0;
+            font-size: 15px;
+        }
+
+        .close-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .close-card {
+            background: #f7faf7;
+            border: 1px solid #dce5dc;
+            border-left: 5px solid #b4d7a8;
+            border-radius: 12px;
+            padding: 25px;
+            box-shadow: 0 3px 12px rgba(0, 0, 0, 0.05);
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .close-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
+        }
+
+        .profit-card {
+            grid-column: span 2;
+        }
+
+        .profit-positive {
+            border-left-color: #65916b;
+        }
+
+        .profit-negative {
+            border-left-color: #d98282;
+        }
+
+        .close-label {
+            display: block;
+            color: #78847c;
+            font-size: 15px;
+            margin-bottom: 12px;
+        }
+
+        .close-value {
+            display: block;
+            color: #34483a;
+            font-size: 30px;
+            line-height: 1.3;
+            font-weight: bold;
+            overflow-wrap: anywhere;
+        }
+
+        .close-description {
+            display: block;
+            color: #78847c;
+            font-size: 14px;
+            margin-top: 10px;
+        }
+
+        .positive {
+            color: #388e3c;
+        }
+
+        .negative {
+            color: #c44b4b;
+        }
+
+        .neutral {
+            color: #59665f;
+        }
+
+        .summary-panel {
+            background: #ffffff;
+            border: 1px solid #dce5dc;
+            border-radius: 12px;
+            padding: 25px;
+            margin-bottom: 25px;
+            box-shadow: 0 3px 12px rgba(0, 0, 0, 0.05);
+        }
+
+        .summary-panel h3 {
+            margin-bottom: 20px;
+        }
+
+        .detail-row {
+            display: flex;
+            justify-content: space-between;
+            gap: 15px;
+            padding: 14px 0;
+            border-top: 1px solid #e8ece8;
+            overflow-wrap: anywhere;
+        }
+
+        .detail-row strong {
+            text-align: right;
+        }
+
+        .status-label {
+            display: inline-block;
+            background: #e8f5e9;
+            color: #47764a;
+            padding: 5px 12px;
+            border-radius: 15px;
+            font-size: 13px;
+            font-weight: bold;
+        }
+
+        .error-panel {
+            background: #ffebee;
+            color: #c62828;
+            border: 1px solid #efc5c5;
+            border-left: 5px solid #d32f2f;
+            border-radius: 12px;
+            padding: 25px;
+            margin-bottom: 25px;
+        }
+
+        .error-panel h3 {
+            color: #c62828;
+            margin-bottom: 10px;
+        }
+
+        .error-panel p {
+            margin: 0;
+        }
+
+        .dashboard-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 25px;
+        }
+
+        @media (max-width: 736px) {
+
+            .close-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .profit-card {
+                grid-column: span 1;
+            }
+
+            .close-value {
+                font-size: 24px;
+            }
+
+            .detail-row {
+                flex-direction: column;
+                gap: 5px;
+            }
+
+            .detail-row strong {
+                text-align: left;
+            }
+
+            .success-panel {
+                align-items: flex-start;
+                padding: 20px;
+            }
+
+            .success-icon {
+                width: 40px;
+                height: 40px;
+                font-size: 22px;
+            }
+
+            .dashboard-actions a {
+                width: 100%;
+                text-align: center;
+            }
+        }
+    </style>
 </head>
 
 <body class="is-preload">
@@ -15,61 +259,307 @@
 
     <section id="main">
         <div class="container">
+            <div class="close-dashboard">
 
-            <h2>Pozíciólezárás eredménye</h2>
+                <div class="dashboard-header">
 
-            <p><strong>Oanda demo kereskedés</strong></p>
+                    <span class="demo-label">
+                        OANDA DEMO
+                    </span>
 
-            <p>
-                Trade ID:
-                <strong th:text="${tradeId}"></strong>
-            </p>
+                    <h2>Pozíciólezárás eredménye</h2>
 
-            <!-- Sikeres pozíciólezárás -->
-            <div th:if="${success != null}"
-                 style="background-color: #e8f5e9;
-                        color: #2e7d32;
-                        padding: 20px;
-                        border-radius: 8px;
-                        margin-bottom: 20px;">
+                    <p>
+                        Lezárt kereskedési ügylet összesítése
+                    </p>
 
-                <h3 th:text="${success}"></h3>
+                </div>
 
-                <pre style="white-space: pre-wrap;
-                            overflow-wrap: anywhere;"
-                     th:text="${result}"></pre>
+                <!-- Sikeres pozíciólezárás -->
+
+                <div th:if="${success != null}">
+
+                    <div class="success-panel">
+
+                        <div class="success-icon">
+                            ✓
+                        </div>
+
+                        <div>
+
+                            <h3 th:text="${success}"></h3>
+
+                            <p>
+                                Az Oanda API sikeresen
+                                teljesítette a lezárási megbízást.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                    <!-- Információs kártyák -->
+
+                    <div class="close-grid">
+
+                        <div class="close-card">
+
+                            <span class="close-label">
+                                Instrumentum
+                            </span>
+
+                            <strong class="close-value"
+                                    th:text="${#strings.replace(
+                                    instrument.toString(), '_', '/')}">
+                            </strong>
+
+                            <span class="close-description">
+                                Kereskedett devizapár
+                            </span>
+
+                        </div>
+
+                        <div class="close-card">
+
+                            <span class="close-label">
+                                Trade ID
+                            </span>
+
+                            <strong class="close-value"
+                                    th:text="${tradeId}">
+                            </strong>
+
+                            <span class="close-description">
+                                Lezárt ügylet azonosítója
+                            </span>
+
+                        </div>
+
+                        <div class="close-card">
+
+                            <span class="close-label">
+                                Lezárt mennyiség
+                            </span>
+
+                            <strong class="close-value"
+                                    th:text="${closedUnits != null
+                                    ? #strings.replace(
+                                    closedUnits.toString(), '-', '')
+                                    : 'Nem elérhető'}">
+                            </strong>
+
+                            <span class="close-description">
+                                Kereskedési egység (Units)
+                            </span>
+
+                        </div>
+
+                        <div class="close-card">
+
+                            <span class="close-label">
+                                Zárási árfolyam
+                            </span>
+
+                            <strong class="close-value"
+                                    th:text="${price}">
+                            </strong>
+
+                            <span class="close-description">
+                                A lezárási megbízás teljesítési ára
+                            </span>
+
+                        </div>
+
+                        <!-- Realizált eredmény -->
+
+                        <div class="close-card profit-card"
+                             th:with="pl=${realizedPL != null
+                             ? T(java.lang.Double).parseDouble(
+                             realizedPL.toString()) : 0.0}"
+                             th:classappend="${pl < 0
+                             ? 'profit-negative'
+                             : (pl > 0 ? 'profit-positive' : '')}">
+
+                            <span class="close-label">
+                                Realizált eredmény
+                            </span>
+
+                            <strong class="close-value"
+                                    th:classappend="${pl < 0
+                                    ? 'negative'
+                                    : (pl > 0
+                                    ? 'positive' : 'neutral')}"
+                                    th:text="${realizedPL != null
+                                    ? realizedPL : 'Nem elérhető'}">
+                            </strong>
+
+                            <span class="close-description"
+                                  th:text="${realizedPL == null
+                                  ? 'Az eredmény nem érhető el'
+                                  : (pl < 0
+                                  ? 'Veszteséggel zárt ügylet'
+                                  : (pl > 0
+                                  ? 'Nyereséggel zárt ügylet'
+                                  : 'Nullszaldós ügylet'))}">
+                            </span>
+
+                            <span class="close-description">
+                                A számla alapdevizájában,
+                                külön költségelszámolás nélkül.
+                            </span>
+
+                        </div>
+
+                    </div>
+
+                    <!-- Tranzakció részletei -->
+
+                    <div class="summary-panel">
+
+                        <h3>Tranzakció részletei</h3>
+
+                        <div class="detail-row">
+                            <span>Trade ID</span>
+                            <strong th:text="${tradeId}">
+                            </strong>
+                        </div>
+
+                        <div class="detail-row">
+                            <span>Tranzakció azonosítója</span>
+                            <strong th:text="${transactionId}">
+                            </strong>
+                        </div>
+
+                        <div class="detail-row">
+                            <span>Megbízás azonosítója</span>
+                            <strong th:text="${orderId}">
+                            </strong>
+                        </div>
+
+                        <div class="detail-row">
+                            <span>Tranzakció oka</span>
+                            <strong th:text="${reason}">
+                            </strong>
+                        </div>
+
+                        <div class="detail-row">
+
+                            <span>Lezárás időpontja (UTC)</span>
+
+                            <strong th:text="${time != null
+                            ? #strings.replace(
+                            #strings.substring(time.toString(), 0, 19),
+                            'T', ' ')
+                            : 'Nem elérhető'}">
+                            </strong>
+
+                        </div>
+
+                        <div class="detail-row">
+
+                            <span>Finanszírozás</span>
+
+                            <strong th:text="${financing != null
+                            ? financing : 'Nem elérhető'}">
+                            </strong>
+
+                        </div>
+
+                        <div class="detail-row">
+
+                            <span>Jutalék</span>
+
+                            <strong th:text="${commission != null
+                            ? commission : 'Nem elérhető'}">
+                            </strong>
+
+                        </div>
+
+                        <div class="detail-row">
+
+                            <span>Lezárás utáni számlaegyenleg</span>
+
+                            <strong th:text="${accountBalance != null
+                            ? accountBalance : 'Nem elérhető'}">
+                            </strong>
+
+                        </div>
+
+                        <div class="detail-row">
+                            <span>Kereskedési környezet</span>
+                            <strong>Oanda Demo</strong>
+                        </div>
+
+                        <div class="detail-row">
+
+                            <span>Állapot</span>
+
+                            <span class="status-label">
+                                Lezárva
+                            </span>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <!-- Sikertelen pozíciólezárás -->
+
+                <div th:if="${error != null}">
+
+                    <div class="error-panel">
+
+                        <h3>Pozíciólezárási hiba</h3>
+
+                        <p th:text="${error}"></p>
+
+                    </div>
+
+                    <div class="summary-panel">
+
+                        <h3>Megbízás adatai</h3>
+
+                        <div class="detail-row">
+
+                            <span>Trade ID</span>
+
+                            <strong th:text="${tradeId}">
+                            </strong>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <!-- Navigációs gombok -->
+
+                <div class="dashboard-actions">
+
+                    <a th:href="@{/forex/poz}"
+                       class="button">
+                        Nyitott pozíciók
+                    </a>
+
+                    <a th:href="@{/forex/zar}"
+                       class="button alt">
+                        Másik pozíció lezárása
+                    </a>
+
+                    <a th:href="@{/forex/account_info}"
+                       class="button alt">
+                        Számlainformációk
+                    </a>
+
+                    <a th:href="@{/}"
+                       class="button alt">
+                        Vissza a főoldalra
+                    </a>
+
+                </div>
 
             </div>
-
-            <!-- Sikertelen vagy nem igazolt lezárás -->
-            <div th:if="${error != null}"
-                 style="background-color: #ffebee;
-                        color: #c62828;
-                        padding: 20px;
-                        border-radius: 8px;
-                        margin-bottom: 20px;">
-
-                <h3>Pozíciólezárási hiba</h3>
-
-                <p th:text="${error}"></p>
-
-            </div>
-
-            <a th:href="@{/forex/poz}"
-               class="button">
-                Nyitott pozíciók
-            </a>
-
-            <a th:href="@{/forex/zar}"
-               class="button alt">
-                Másik pozíció lezárása
-            </a>
-
-            <a th:href="@{/}"
-               class="button alt">
-                Vissza a főoldalra
-            </a>
-
         </div>
     </section>
 
