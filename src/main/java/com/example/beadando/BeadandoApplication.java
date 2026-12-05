@@ -1,4 +1,4 @@
-package com.example.beadando; //https://html5up.net/hyperspace
+package com.example.beadando; //https://html5up.net/txt
 
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;

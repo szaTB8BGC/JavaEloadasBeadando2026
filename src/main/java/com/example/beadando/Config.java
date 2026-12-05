@@ -7,12 +7,7 @@ public class Config {
 
     private Config() {}
 
-    public static final String URL =
-            "https://api-fxpractice.oanda.com";
-
-    public static final AccountID ACCOUNTID =
-            new AccountID(System.getenv("OANDA_ACCOUNT_ID"));
-
-    public static final String TOKEN =
-            System.getenv("OANDA_API_TOKEN");
+    public static final String URL = "https://api-fxpractice.oanda.com";
+    public static final AccountID ACCOUNTID = new AccountID("101-004-41169221-001");
+    public static final String TOKEN = "a3fe829ae5f3156d91542295707bc38e-8cb32afa5df7f2e00ddbbf57557f8b1b";
 }
